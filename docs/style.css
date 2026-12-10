@@ -89,15 +89,15 @@ p { margin: 0; line-height: 1.5; }
   width: 30px;
   height: 30px;
   border-radius: 9px;
-  /* The logo (logo.svg) replaces the old "P" letter, which stays in the markup but is hidden. */
-  background: url("logo.svg") center / cover no-repeat;
+  /* The logo (logo.png) replaces the old "P" letter, which stays in the markup but is hidden. */
+  background: url("logo.png") center / contain no-repeat;
   color: transparent;
   font-size: 0;
   flex: none;
 }
 .pmark-sm { width: 26px; height: 26px; border-radius: 7px; }
 .pmark-lg { width: 52px; height: 52px; border-radius: 14px; }
-.pmark-xl { width: 76px; height: 76px; border-radius: 21px; box-shadow: 0 12px 30px rgba(232, 70, 50, 0.35); }
+.pmark-xl { width: 76px; height: 76px; border-radius: 21px; }
 
 /* ---- top bar ---- */
 
