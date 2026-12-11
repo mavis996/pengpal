@@ -200,6 +200,19 @@ function chinaDateISO(daysAhead) {
   return new Date(Date.UTC(t.y, t.m, t.d + daysAhead)).toISOString().slice(0, 10);
 }
 
+// The next 12 months, starting with this one (China time), for the "When's your trip?" picker.
+// Values stay "YYYY-MM", the format Supabase's commit_month expects.
+function tripMonths() {
+  const t = chinaToday();
+  return Array.from({ length: 12 }, (_, i) => {
+    const d = new Date(Date.UTC(t.y, t.m + i, 1));
+    return {
+      value: d.toISOString().slice(0, 7),
+      label: d.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }),
+    };
+  });
+}
+
 function fmtTime(date, tz) {
   return new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", hour: "numeric", minute: "2-digit" }).format(date);
 }
@@ -611,7 +624,10 @@ const screens = {
         </div>
         ${c.choice === "deposit" ? `
           <label class="field">When's your trip?
-            <input type="month" data-field="commit-month" value="${esc(c.month)}" min="${chinaDateISO(0).slice(0, 7)}">
+            <select data-field="commit-month">
+              <option value="" ${c.month ? "" : "selected"} disabled>Pick a month</option>
+              ${tripMonths().map((m) => `<option value="${m.value}" ${c.month === m.value ? "selected" : ""}>${esc(m.label)}</option>`).join("")}
+            </select>
           </label>
           <label class="field">City
             <select data-field="commit-city">
