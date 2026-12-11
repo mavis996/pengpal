@@ -75,7 +75,7 @@ const LANGUAGES = ["English", "Spanish", "French", "German", "Portuguese", "Kore
 const HOSTS = [
   // ---- Chongqing ----
   {
-    id: "lin", city: "chongqing", name: "Lin", age: 24, color: "#E84632",
+    id: "lin", city: "chongqing", name: "Lin", age: 24, color: "#E05A37",
     studied: { place: "Manchester", country: "UK" },
     languages: ["English", "Mandarin", "Chongqing dialect"],
     interests: ["history", "views", "food"],
@@ -90,7 +90,7 @@ const HOSTS = [
     ],
   },
   {
-    id: "qin", city: "chongqing", name: "Qin", age: 23, color: "#D99A1E",
+    id: "qin", city: "chongqing", name: "Qin", age: 23, color: "#E8961A",
     studied: { place: "Melbourne", country: "AU" },
     languages: ["English", "Mandarin"],
     interests: ["food", "views", "nightlife"],
@@ -136,7 +136,7 @@ const HOSTS = [
   },
   // ---- Shanghai ----
   {
-    id: "mei", city: "shanghai", name: "Mei", age: 24, color: "#E84632",
+    id: "mei", city: "shanghai", name: "Mei", age: 24, color: "#E05A37",
     studied: { place: "London", country: "UK" },
     languages: ["English", "Mandarin", "Shanghainese"],
     interests: ["history", "food", "shopping"],
@@ -181,7 +181,7 @@ const HOSTS = [
     ],
   },
   {
-    id: "rui", city: "shanghai", name: "Rui", age: 26, color: "#D99A1E",
+    id: "rui", city: "shanghai", name: "Rui", age: 26, color: "#E8961A",
     studied: { place: "Berlin", country: "DE" },
     languages: ["English", "Mandarin", "German"],
     interests: ["history", "views", "nightlife"],

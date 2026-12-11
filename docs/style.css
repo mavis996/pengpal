@@ -1,9 +1,12 @@
 :root {
-  --red: #E84632;
-  --red-dark: #C2321F;
-  --red-soft: #FDECE8;
-  --gold: #D99A1E;
-  --gold-soft: #FCF1D9;
+  /* Brand colors taken from the 朋 logo: red-orange (left) and gold (right). */
+  --red: #E05A37;           /* logo red-orange: borders, fills, icons */
+  --red-strong: #BE4C2F;    /* same hue, darker: buttons with white text (4.9:1) and small red text */
+  --red-dark: #A84429;      /* text on tinted fills (5.1:1), hover */
+  --red-soft: #FCEAE3;      /* tinted fills */
+  --gold: #FBAD27;          /* logo gold: stars, lanterns, focus ring */
+  --gold-dark: #9A5B00;     /* gold-family text on light backgrounds (5.2:1) */
+  --gold-soft: #FEF2DA;
   --navy: #18345A;
   --navy-soft: #E7EDF5;
   --slate: #65718A;
@@ -25,8 +28,8 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 15% 20%, rgba(232, 70, 50, 0.10), transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(217, 154, 30, 0.14), transparent 45%),
+    radial-gradient(circle at 15% 20%, rgba(224, 90, 55, 0.10), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(251, 173, 39, 0.14), transparent 45%),
     #F4EEE6;
 }
 
@@ -36,12 +39,12 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 h2 { font-size: 1.2rem; margin: 22px 0 10px; }
 h3 { font-size: 0.95rem; margin: 20px 0 8px; }
 p { margin: 0; line-height: 1.5; }
-.zh { color: var(--red); font-weight: 600; }
+.zh { color: var(--red-strong); font-weight: 600; }
 .muted { color: var(--slate); }
 .small { font-size: 0.82rem; }
 .hint { color: var(--slate); font-size: 0.92rem; margin-bottom: 12px; }
 .fine { color: var(--slate); font-size: 0.78rem; text-align: center; margin-top: 8px; }
-.eyebrow { font-size: 0.72rem; letter-spacing: 0.12em; font-weight: 700; color: var(--red); margin: 0 0 4px; }
+.eyebrow { font-size: 0.72rem; letter-spacing: 0.12em; font-weight: 700; color: var(--red-strong); margin: 0 0 4px; }
 .h-big { font-size: 1.5rem; margin: 0 0 6px; }
 
 /* ---- stage: phone frame on desktop, full screen on a phone ---- */
@@ -60,7 +63,7 @@ p { margin: 0; line-height: 1.5; }
 .about-brand strong { font-size: 1.6rem; }
 .about-brand p { color: var(--slate); }
 .about-note { font-size: 0.9rem; color: var(--slate); margin-bottom: 12px; }
-.link-btn { background: none; border: 0; padding: 0; color: var(--red); text-decoration: underline; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--red-strong); text-decoration: underline; }
 
 .phone {
   position: relative;
@@ -78,7 +81,7 @@ p { margin: 0; line-height: 1.5; }
     0 0 0 1px rgba(255, 255, 255, 0.7),
     0 2px 6px rgba(24, 52, 90, 0.06),
     0 24px 50px -12px rgba(24, 52, 90, 0.22),
-    0 60px 120px -30px rgba(232, 70, 50, 0.18),
+    0 60px 120px -30px rgba(224, 90, 55, 0.18),
     inset 0 0 0 1px rgba(24, 52, 90, 0.06);
   overflow: hidden;
   display: flex;
@@ -174,9 +177,9 @@ p { margin: 0; line-height: 1.5; }
   font-size: 1rem;
   text-align: center;
 }
-.btn-primary { background: var(--red); color: #fff; box-shadow: 0 6px 16px rgba(232, 70, 50, 0.3); }
+.btn-primary { background: var(--red-strong); color: #fff; box-shadow: 0 6px 16px rgba(190, 76, 47, 0.3); }
 .btn-primary:hover:not(:disabled) { background: var(--red-dark); }
-.btn-primary:disabled { background: #E9C3BB; box-shadow: none; }
+.btn-primary:disabled { background: #EDC3B6; box-shadow: none; }
 .btn-secondary { background: var(--navy); color: #fff; }
 .btn-ghost { background: transparent; border: 1.5px solid var(--line); }
 .btn-ghost.danger { color: var(--red-dark); }
@@ -190,12 +193,12 @@ p { margin: 0; line-height: 1.5; }
 .lead { color: var(--slate); font-size: 1rem; }
 .hero-points { list-style: none; padding: 0; margin: 26px 0 0; text-align: left; display: grid; gap: 10px; }
 .hero-points li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; font-size: 0.92rem; color: var(--slate); }
-.hero-points b { display: block; color: var(--red); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.hero-points b { display: block; color: var(--red-strong); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
 
 .lanterns { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 22px; pointer-events: none; }
 .lanterns span {
   width: 22px; height: 28px; margin-top: 18px;
-  background: radial-gradient(circle at 50% 40%, #FF7A5C, var(--red) 60%, var(--red-dark));
+  background: radial-gradient(circle at 50% 40%, #F2805F, var(--red) 60%, var(--red-dark));
   border-radius: 45%;
   position: relative;
   animation: sway 4s ease-in-out infinite;
@@ -248,7 +251,7 @@ p { margin: 0; line-height: 1.5; }
   padding: 8px 14px;
   font-size: 0.9rem;
 }
-.chip.selected { border-color: var(--red); background: var(--red); color: #fff; }
+.chip.selected { border-color: var(--red-strong); background: var(--red-strong); color: #fff; }
 .chips-static .chip { cursor: default; background: var(--gold-soft); border-color: transparent; }
 .chips-static .chip-type { background: var(--navy-soft); }
 .chips-static .chip-match { background: var(--red-soft); color: var(--red-dark); font-weight: 600; }
@@ -310,7 +313,7 @@ p { margin: 0; line-height: 1.5; }
 .host-exp .exp-match { color: var(--red-dark); font-weight: 600; }
 .review-tag { display: inline-block; margin: 2px 0 6px; }
 .host-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 2px; font-size: 0.82rem; }
-.rating { font-weight: 700; color: var(--gold); }
+.rating { font-weight: 700; color: var(--gold-dark); }
 .rating .muted { font-weight: 400; }
 .match { background: var(--red-soft); color: var(--red-dark); padding: 2px 8px; border-radius: 999px; font-weight: 600; }
 .chev { color: var(--slate); font-size: 1.5rem; align-self: center; }
@@ -318,7 +321,7 @@ p { margin: 0; line-height: 1.5; }
 .verified { font-size: 0.72rem; font-weight: 700; color: var(--green); background: #E3F2EE; padding: 2px 7px; border-radius: 999px; vertical-align: middle; white-space: nowrap; }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .badge { font-size: 0.75rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
-.badge-gold { background: var(--gold-soft); color: #8A5D07; }
+.badge-gold { background: var(--gold-soft); color: var(--gold-dark); }
 .badge-navy { background: var(--navy-soft); color: var(--navy); }
 .badge-red { background: var(--red-soft); color: var(--red-dark); }
 
@@ -484,18 +487,18 @@ p { margin: 0; line-height: 1.5; }
   width: 62px; height: 62px;
   border-radius: 50%;
   border: 0;
-  background: var(--red);
+  background: var(--red-strong);
   color: #fff;
   font-weight: 900;
   font-size: 1rem;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   line-height: 1;
-  box-shadow: 0 0 0 4px var(--red-soft), 0 6px 14px rgba(232, 70, 50, 0.4);
+  box-shadow: 0 0 0 4px var(--red-soft), 0 6px 14px rgba(224, 90, 55, 0.4);
 }
 .sos small { font-size: 0.6rem; font-weight: 600; margin-top: 2px; }
 
 .meet { margin-top: 14px; background: var(--navy); color: #fff; border-radius: var(--radius); padding: 16px; }
-.meet .eyebrow { color: #F2B544; }
+.meet .eyebrow { color: var(--gold); }
 .meet .muted { color: rgba(255, 255, 255, 0.7); }
 .zh-big { font-size: 1.6rem; font-weight: 800; margin: 4px 0; }
 .meet .btn-ghost { margin-top: 12px; color: #fff; border-color: rgba(255, 255, 255, 0.35); padding: 10px; }
@@ -505,7 +508,7 @@ p { margin: 0; line-height: 1.5; }
 .msg span:last-child { padding: 9px 13px; border-radius: 16px; font-size: 0.92rem; line-height: 1.4; }
 .msg-host span:last-child { background: var(--card); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
 .msg-me { align-self: flex-end; }
-.msg-me span { background: var(--red); color: #fff; border-bottom-right-radius: 4px; }
+.msg-me span { background: var(--red-strong); color: #fff; border-bottom-right-radius: 4px; }
 .typing span:last-child { color: var(--slate); letter-spacing: 2px; }
 .quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; }
 .quick .chip { border-color: var(--red); color: var(--red-dark); }
@@ -532,12 +535,12 @@ p { margin: 0; line-height: 1.5; }
 .sheet h2 { margin: 6px 0 4px; }
 .sheet-grip { width: 40px; height: 5px; border-radius: 999px; background: var(--line); align-self: center; margin-bottom: 4px; }
 .driver-zh { font-size: 2.6rem; font-weight: 900; line-height: 1.2; margin: 10px 0; }
-.sos-title { color: var(--red); }
+.sos-title { color: var(--red-strong); }
 .sos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .sos-btn {
   border: 0;
   border-radius: 14px;
-  background: var(--red);
+  background: var(--red-strong);
   color: #fff;
   font-size: 1.5rem;
   font-weight: 900;
