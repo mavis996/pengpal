@@ -582,6 +582,10 @@ p { margin: 0; line-height: 1.5; }
 
 /* Match request screen */
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* Commitment screen: trip month + city already given earlier, shown instead of asking again. */
+.trip-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.trip-summary > span { display: flex; flex-direction: column; min-width: 0; }
+.trip-summary .btn { width: auto; flex: none; margin: 0; }
 .field-row .field { min-width: 0; }
 .match-basis { text-align: left; margin: 0 0 14px; }
 .form-error { color: var(--red-dark); font-size: 0.85rem; font-weight: 600; margin: 12px 0 0; }

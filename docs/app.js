@@ -100,9 +100,11 @@ function saveState() {
 
 let state = loadState();
 let requestError = "";
+let commitEditing = false; // "Change" pressed on the trip summary of the commitment screen
 
 function go(screen) {
   requestError = "";
+  commitEditing = false;
   state.screen = screen;
   saveState();
   sync();
@@ -198,6 +200,18 @@ function chinaToday() {
 function chinaDateISO(daysAhead) {
   const t = chinaToday();
   return new Date(Date.UTC(t.y, t.m, t.d + daysAhead)).toISOString().slice(0, 10);
+}
+
+// The trip month the traveler already gave: arrival date on the match request first, then the
+// booking date. "" if neither is set. Used so the commitment screen doesn't ask again.
+function knownTripMonth() {
+  const from = state.lead.start || state.booking.date || "";
+  return /^\d{4}-\d{2}/.test(from) ? from.slice(0, 7) : "";
+}
+
+function monthLabel(ym) {
+  const [y, m] = ym.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 }
 
 // The next 12 months, starting with this one (China time), for the "When's your trip?" picker.
@@ -548,7 +562,8 @@ const screens = {
   book() {
     const h = host();
     const b = state.booking;
-    if (!b.date) b.date = chinaDateISO(14);
+    // Default to the arrival day from the match request, so the traveler isn't asked for dates twice.
+    if (!b.date) b.date = state.lead.start && state.lead.start >= chinaDateISO(1) ? state.lead.start : chinaDateISO(14);
     const pr = priceFor(b.duration);
     const introDone = state.intro.slot
       ? `<div class="done-note">✔ Video intro with ${esc(h.name)}: ${esc(fmtTime(new Date(state.intro.slot), country().tz))} your time</div>`
@@ -622,11 +637,16 @@ const screens = {
               <span><b>${esc(o.title)}</b><span class="muted">${esc(o.body)}</span></span>
             </button>`).join("")}
         </div>
-        ${c.choice === "deposit" ? `
+        ${c.choice === "deposit" && c.month && !commitEditing ? `
+          <div class="trip-summary">
+            <span><span class="muted small">Your trip</span><b>${esc(monthLabel(c.month))} · ${esc((CITIES[c.city || state.profile.city] || city()).name)}</b></span>
+            <button class="btn btn-ghost btn-sm" data-action="commit-edit">Change</button>
+          </div>` : ""}
+        ${c.choice === "deposit" && (!c.month || commitEditing) ? `
           <label class="field">When's your trip?
             <select data-field="commit-month">
               <option value="" ${c.month ? "" : "selected"} disabled>Pick a month</option>
-              ${tripMonths().map((m) => `<option value="${m.value}" ${c.month === m.value ? "selected" : ""}>${esc(m.label)}</option>`).join("")}
+              ${(c.month && !tripMonths().some((m) => m.value === c.month) ? [{ value: c.month, label: monthLabel(c.month) }] : []).concat(tripMonths()).map((m) => `<option value="${m.value}" ${c.month === m.value ? "selected" : ""}>${esc(m.label)}</option>`).join("")}
             </select>
           </label>
           <label class="field">City
@@ -923,7 +943,9 @@ document.addEventListener("click", (e) => {
     case "commit-choice":
       s.commit.choice = el.dataset.id;
       if (!s.commit.city) s.commit.city = s.profile.city;
+      if (!s.commit.month) s.commit.month = knownTripMonth();
       break;
+    case "commit-edit": commitEditing = true; break;
     case "confirm-commit":
       showToast({
         deposit: "Thanks! We'll message you a $10 refundable deposit request to hold your date.",
